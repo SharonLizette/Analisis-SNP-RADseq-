@@ -113,7 +113,7 @@ Mover los archivos.html del servidor a la computadora local para poder visualiza
 
 Abrir los .html y verificar si mejoró la calidad. En caso de no mejorar, repetir a partir del paso 4, definiendo nuevos parámetros de limpieza.
 
-### 6. Recortar colitas poly-G con fastp
+### 6. Limpieza secuencias poly-G con fastp
 
 Crear carpeta _05.Fastp_
 Dentro de la carpeta correr el loop:
@@ -122,9 +122,9 @@ Dentro de la carpeta correr el loop:
 
 Volver al paso 5 para visualizar en fastqc (crear nueva carpeta  _06.Post_Fastqc_ donde guardarlos) y verificar la longuitud de los reads así como la eliminación de las secuencias poly-G
 
-### 7. Volver a correr Trimmomatic
+*Se observó exceso de A en la primer posición y que fastp si eliminó las colas poly-g pero dejó reads muy cortos
 
-Para eliminar la posición que presenta exceso de A en la primer posición:
+Para eliminar volver al paso 4 para limpiar con Trimmomatic solo utilizando los filtros MINLEN y HEADCROP
 
 Crear carpeta _07.Trimmomatic_Ready_
 
