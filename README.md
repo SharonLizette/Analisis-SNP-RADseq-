@@ -68,7 +68,7 @@ En home/usuario, crear la carpeta _03.Trimmomatic_ donde se guardaràn los resul
 
 `trimmomatic PE -threads 8 -phred33 -trimlog /home/sharon/03.Trimmomatic/SduCas01_triminfo.txt /home/sharon/01.DataReady/SduCas01_R1.fastq.gz /home/sharon/01.DataReady/SduCas01_R2.fastq.gz  /home/sharon/03.Trimmomatic/SduCas01_R1_trimm.fastq.gz  /home/sharon/03.Trimmomatic/SduCas01_R1_unpair.fastq.gz  /home/sharon/03.Trimmomatic/SduCas01_R2_trimm.fastq.gz  /home/sharon/03.Trimmomatic/SduCas01_R2_unpair.fastq.gz ILLUMINACLIP:/home/bio/bin/Trimmomatic/adapters/TruSeq3-PE-2.fa:2:30:10 HEADCROP:14 SLIDINGWINDOW:5:25 MINLEN:130
 `
-PE - single end, importante especificarselo al programa.
+PE - pair end, importante especificarselo al programa.
 
 # Loop para Trimmomatic con pair-end (PE). Para más información consulta [aquí](https://hoytpr.github.io/bioinformatics-semester/materials/loop-extra/)
 
@@ -115,24 +115,24 @@ Abrir los .html y verificar si mejoró la calidad. En caso de no mejorar, repeti
 
 ### 6. Recortar colitas poly-G con fastp
 
-Crear carpeta 05.Fastp
+Crear carpeta _05.Fastp_
 Dentro de la carpeta correr el loop:
 
 `for infile in *_R1_trimm.fastq.gz ; do     base=$(basename "${infile}" _R1_trimm.fastq.gz) ;     echo "Procesando muestra: ${base}" ;     /home/sharon/fastp     -i "${infile}"     -I "${base}_R2_trimm.fastq.gz"     -o "/home/sharon/05.Fastp/${base}_R1.trimmed.fastq.gz"     -O "/home/sharon/05.Fastp/${base}_R2.trimmed.fastq.gz"     --trim_poly_g     -h "/home/sharon/05.Fastp/${base}_fastp.html"     -j "/home/sharon/05.Fastp/${base}_fastp.json" ;     echo "Finalizada muestra: ${base}" ;     echo "--------------------------" ; done`
 
-Volver a correr fastqc y verificar la longuitud de los reads así como la eliminación de las secuencias poly-G
+Volver al paso 5 para visualizar en fastqc (crear nueva carpeta  _06.Post_Fastqc_ donde guardarlos) y verificar la longuitud de los reads así como la eliminación de las secuencias poly-G
 
 ### 7. Volver a correr Trimmomatic
 
 Para eliminar la posición que presenta exceso de A en la primer posición:
 
-Crear carpeta 07.Trimmomatic_Ready
+Crear carpeta _07.Trimmomatic_Ready_
 
 `cd /home/sharon/05.Fastp`
-    
-    for infile in *_R1.trimmed.fastq.gz
-do
-    base=$(basename "${infile}" _R1.trimmed.fastq.gz)
+
+ `for infile in *_R1.trimmed.fastq.gz
+ do
+         base=$(basename "${infile}" _R1.trimmed.fastq.gz)`
 
     trimmomatic PE -threads 8 -phred33 \
     -trimlog /home/sharon/07.Trimmomatic_Ready/${base}_triminfo.txt \
@@ -143,10 +143,8 @@ do
     /home/sharon/07.Trimmomatic_Ready/${base}_R2_trimm.fastq.gz \
     /home/sharon/07.Trimmomatic_Ready/${base}_R2_unpair.fastq.gz \
     HEADCROP:1 MINLEN:127
-done`
-
-### 8. C
-
+`done`
+Volver al paso 5 para visualizar en fastqc (crear nueva carpeta  _08.Fastqc_Ready_ donde guardarlos).
 
 Una vez obtenidos los .fastq con la calidad deseada, copiarlos  del servidor a la computadora local para respaldarlos. Estos serán los datos que se emplearán en los análisis posteriores. 
 
