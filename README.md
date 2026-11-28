@@ -113,6 +113,41 @@ Mover los archivos.html del servidor a la computadora local para poder visualiza
 
 Abrir los .html y verificar si mejoró la calidad. En caso de no mejorar, repetir a partir del paso 4, definiendo nuevos parámetros de limpieza.
 
+### 6. Recortar colitas poly-G con fastp
+
+Crear carpeta 05.Fastp
+Dentro de la carpeta correr el loop:
+
+`for infile in *_R1_trimm.fastq.gz ; do     base=$(basename "${infile}" _R1_trimm.fastq.gz) ;     echo "Procesando muestra: ${base}" ;     /home/sharon/fastp     -i "${infile}"     -I "${base}_R2_trimm.fastq.gz"     -o "/home/sharon/05.Fastp/${base}_R1.trimmed.fastq.gz"     -O "/home/sharon/05.Fastp/${base}_R2.trimmed.fastq.gz"     --trim_poly_g     -h "/home/sharon/05.Fastp/${base}_fastp.html"     -j "/home/sharon/05.Fastp/${base}_fastp.json" ;     echo "Finalizada muestra: ${base}" ;     echo "--------------------------" ; done`
+
+Volver a correr fastqc y verificar la longuitud de los reads así como la eliminación de las secuencias poly-G
+
+### 7. Volver a correr Trimmomatic
+
+Para eliminar la posición que presenta exceso de A en la primer posición:
+
+Crear carpeta 07.Trimmomatic_Ready
+
+`cd /home/sharon/05.Fastp`
+    
+    for infile in *_R1.trimmed.fastq.gz
+do
+    base=$(basename "${infile}" _R1.trimmed.fastq.gz)
+
+    trimmomatic PE -threads 8 -phred33 \
+    -trimlog /home/sharon/07.Trimmomatic_Ready/${base}_triminfo.txt \
+    "${infile}" \
+    "${base}_R2.trimmed.fastq.gz" \
+    /home/sharon/07.Trimmomatic_Ready/${base}_R1_trimm.fastq.gz \
+    /home/sharon/07.Trimmomatic_Ready/${base}_R1_unpair.fastq.gz \
+    /home/sharon/07.Trimmomatic_Ready/${base}_R2_trimm.fastq.gz \
+    /home/sharon/07.Trimmomatic_Ready/${base}_R2_unpair.fastq.gz \
+    HEADCROP:1 MINLEN:127
+done`
+
+### 8. C
+
+
 Una vez obtenidos los .fastq con la calidad deseada, copiarlos  del servidor a la computadora local para respaldarlos. Estos serán los datos que se emplearán en los análisis posteriores. 
 
 `scp -r -P 1967 usuario@132.248.15.41:/home/usuario/curso/02.Trimmomatic/*trim.fastq.gz /home/Usuario/Desktop/NGS/02.Trimmomatic`
